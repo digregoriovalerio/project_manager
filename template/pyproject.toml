@@ -1,0 +1,47 @@
+[project]
+name = "Project"
+version = "0.1.0"
+description = "A project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyright>=1.1.350",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.3.0"
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+src = ["."]
+include = ["**/*.py"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "A"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+useLibraryCodeForTypes = true
+reportMissingTypeStubs = false
+include = ["**/*.py"]
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    "build",
+    "dist",
+    ".venv"
+]
